@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鏈衛科技 ChainWarden｜AI 鏈上反洗錢風險監控</title>
+  <meta name="description" content="鏈衛科技結合 21 條 AML 洗錢態樣規則、OFAC 制裁名單、Isolation Forest 機器學習與 AI 調查 Agent，為虛擬資產業者提供 Ethereum、BNB Chain、TRON、Bitcoin 的即時鏈上風險評估與調查報告。">
+  <link rel="canonical" href="https://476124.xyz/">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="鏈衛科技 ChainWarden">
+  <meta property="og:title" content="鏈衛科技 ChainWarden｜AI 鏈上反洗錢風險監控">
+  <meta property="og:description" content="規則引擎 × 機器學習 × AI 調查 Agent，讓每一筆鏈上資金都有跡可循。">
+  <meta property="og:url" content="https://476124.xyz/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="鏈衛科技 首頁">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3.5l10 3.8v7.3c0 6.2-4.2 11-10 12.7C10.2 25.6 6 20.8 6 14.6V7.3l10-3.8z" fill="#15284a" stroke="#5598e7" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M11.4 15.6l3.2 3.2 6-6.4" fill="none" stroke="#e7edf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-zh">鏈衛科技</span>
+          <span class="brand-en">ChainWarden</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="主要導覽">
+        <a href="#product">產品服務</a>
+        <a href="#how">運作流程</a>
+        <a href="#rules">偵測能力</a>
+        <a href="#arch">技術架構</a>
+        <a href="#about">關於我們</a>
+        <a class="btn btn-primary btn-sm" href="https://crypto-aml-agent.vercel.app" target="_blank" rel="noopener">開啟系統</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">虛擬資產反洗錢 · AML Intelligence</p>
+          <h1>讓每一筆鏈上資金<br><span class="accent-text">都有跡可循</span></h1>
+          <p class="lead">
+            鏈衛科技以規則引擎、機器學習與 AI 調查 Agent，替交易所與法遵團隊即時評估
+            Ethereum、BNB Chain、TRON、Bitcoin 地址的洗錢風險，並自動產出附交易證據的繁體中文調查報告。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://crypto-aml-agent.vercel.app/investigate" target="_blank" rel="noopener">免費試用地址調查 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#product">了解產品</a>
+          </div>
+          <ul class="chain-list" aria-label="支援的區塊鏈">
+            <li><span class="dot dot-eth"></span>Ethereum</li>
+            <li><span class="dot dot-bsc"></span>BNB Chain</li>
+            <li><span class="dot dot-tron"></span>TRON</li>
+            <li><span class="dot dot-btc"></span>Bitcoin</li>
+          </ul>
+        </div>
+
+        <figure class="risk-card" aria-label="產品畫面示意：一筆合成情境的風險評估結果">
+          <div class="risk-card-head">
+            <span class="chip chip-eth">ETH</span>
+            <span class="mono addr">0x5e1b…a7d3</span>
+            <span class="tag">合成情境 S1</span>
+          </div>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 120 70" aria-hidden="true">
+              <path class="gauge-track" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/>
+              <path class="gauge-fill" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/>
+            </svg>
+            <div class="gauge-value">
+              <span class="score" data-count-to="92">92</span>
+              <span class="level level-critical">極高風險</span>
+            </div>
+          </div>
+          <p class="hit-title">命中規則</p>
+          <ul class="hit-list">
+            <li><span class="rid">R02</span><span class="hit-name">制裁直接往來</span><span class="sev sev-critical">極高</span></li>
+            <li><span class="rid">R04</span><span class="hit-name">混幣器互動</span><span class="sev sev-high">高</span></li>
+            <li><span class="rid">R03</span><span class="hit-name">制裁間接暴露（1-hop）</span><span class="sev sev-high">高</span></li>
+          </ul>
+          <figcaption class="agent-line"><span class="pulse" aria-hidden="true"></span>AI Agent 調查完成 · 已生成 SAR 格式報告</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" aria-label="系統規模">
+      <div class="container stats-grid">
+        <div class="stat"><strong>4</strong><span>條主流公鏈</span></div>
+        <div class="stat"><strong>21</strong><span>條 AML 偵測規則</span></div>
+        <div class="stat"><strong>10<small> 分鐘</small></strong><span>一次自動監控掃描</span></div>
+        <div class="stat"><strong>238</strong><span>項自動化測試</span></div>
+      </div>
+    </section>
+
+    <!-- Product -->
+    <section id="product" class="section">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">產品服務</p>
+          <h2>一套系統，從篩查、評分到調查報告</h2>
+          <p class="section-lead">Crypto AML Agent 是鏈衛科技的旗艦產品：輸入一個地址，就能看到它的風險、證據與資金去向。</p>
+        </header>
+        <div class="feature-grid">
+          <article class="card feature" data-reveal>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <h3>多鏈地址調查</h3>
+            <p>自動判斷鏈別（<code>0x</code> → ETH/BSC、<code>T…</code> → TRON、<code>bc1</code>/<code>1</code>/<code>3</code> → BTC），呈現風險儀表、分數組成、規則證據、交易明細、資金流向與交易對手網路圖。</p>
+          </article>
+          <article class="card feature" data-reveal>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+            <h3>21 條 AML 規則引擎</h3>
+            <p>涵蓋制裁暴露、混幣器、CoinJoin、結構化拆分、快速過帳、剝離鏈、地址投毒、跨鏈橋跳轉等常見洗錢態樣，所有門檻公開透明。</p>
+          </article>
+          <article class="card feature" data-reveal>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><circle cx="8" cy="15" r="1.4"/><circle cx="11.5" cy="12" r="1.4"/><circle cx="15" cy="14.5" r="1.4"/><circle cx="18.5" cy="6" r="1.8"/></svg>
+            <h3>機器學習異常偵測</h3>
+            <p>在瀏覽器端執行 Isolation Forest：12 維交易特徵、100 棵樹、固定種子，結果可重現，並說明每筆異常交易最偏離的特徵。</p>
+          </article>
+          <article class="card feature" data-reveal>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+            <h3>AI 調查 Agent</h3>
+            <p>大型語言模型透過 5 個工具（地址概況、交易紀錄、AML 分析、制裁篩查、1-hop 追蹤）自主調查，即時串流每一步，報告依 SAR 格式撰寫。</p>
+          </article>
+          <article class="card feature" data-reveal>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>防幻覺機制</h3>
+            <p>風險分數由程式確定性計算，AI 不得更動。報告開頭附系統評分卡，寫錯的分數自動更正，未經工具驗證的地址與雜湊一律標記〔未驗證〕。</p>
+          </article>
+          <article class="card feature" data-reveal>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <h3>7×24 即時監控</h3>
+            <p>每 10 分鐘掃描 Tornado Cash 存提款與 OFAC 制裁地址動態，每 15 分鐘重掃監控名單，新警示即時出現在儀表板。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="section section-alt">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">運作流程</p>
+          <h2>四個步驟，完成一份調查</h2>
+        </header>
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step-no">01</span>
+            <h3>輸入地址</h3>
+            <p>貼上任一 ETH、BSC、TRON 或 BTC 地址，系統自動辨識鏈別並驗證格式與校驗碼。</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-no">02</span>
+            <h3>蒐集鏈上資料</h3>
+            <p>即時抓取交易紀錄並正規化，比對 OFAC 制裁名單與混幣器、交易所、詐騙等地址標籤。</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-no">03</span>
+            <h3>規則與模型評分</h3>
+            <p>21 條規則合成 0–100 風險分數並加上統計異常指數；Isolation Forest 另行標出可疑交易。</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step-no">04</span>
+            <h3>AI 撰寫報告</h3>
+            <p>Agent 蒐集證據後產出繁體中文報告，含主要發現、資金流向與建議措施，可下載或列印成 PDF。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Rules & scoring -->
+    <section id="rules" class="section">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">偵測能力</p>
+          <h2>21 條規則，對應五大類洗錢態樣</h2>
+          <p class="section-lead">每一條命中的規則都附上交易雜湊作為證據，分數的每一分都能回溯到具體交易。</p>
+        </header>
+
+        <div class="rule-groups">
+          <article class="card rule-group" data-reveal>
+            <h3>制裁篩查</h3>
+            <ul class="rule-chips">
+              <li><b>R01</b>制裁名單主體</li>
+              <li><b>R02</b>制裁直接往來</li>
+              <li><b>R03</b>制裁間接暴露（1-hop）</li>
+            </ul>
+          </article>
+          <article class="card rule-group" data-reveal>
+            <h3>混幣與匿名化</h3>
+            <ul class="rule-chips">
+              <li><b>R04</b>混幣器互動</li>
+              <li><b>R05</b>CoinJoin 混幣交易</li>
+            </ul>
+          </article>
+          <article class="card rule-group" data-reveal>
+            <h3>分層與結構化</h3>
+            <ul class="rule-chips">
+              <li><b>R06</b>結構化／拆分交易</li>
+              <li><b>R07</b>快速過帳／分層</li>
+              <li><b>R08</b>剝離鏈 Peel Chain</li>
+              <li><b>R16</b>跨鏈橋跳轉</li>
+            </ul>
+          </article>
+          <article class="card rule-group" data-reveal>
+            <h3>資金匯集與異常行為</h3>
+            <ul class="rule-chips">
+              <li><b>R09A</b>資金匯集 Fan-in</li>
+              <li><b>R09B</b>資金分散 Fan-out</li>
+              <li><b>R10</b>交易速度突增</li>
+              <li><b>R11</b>整數金額偏好</li>
+              <li><b>R12</b>休眠後活化</li>
+              <li><b>R13</b>新地址大額</li>
+              <li><b>R18</b>統計離群金額</li>
+            </ul>
+          </article>
+          <article class="card rule-group" data-reveal>
+            <h3>詐騙與高風險服務</h3>
+            <ul class="rule-chips">
+              <li><b>R14A</b>地址投毒（受害目標）</li>
+              <li><b>R14B</b>地址投毒受害轉帳</li>
+              <li><b>R14C</b>地址投毒攻擊者</li>
+              <li><b>R15</b>詐騙／釣魚交易對手</li>
+              <li><b>R17</b>高風險服務</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card scoring" data-reveal>
+          <div class="scoring-copy">
+            <h3>透明的評分方式</h3>
+            <p>規則貢獻以 noisy-OR 合成，分數自然飽和、不會無限累加；統計異常指數最多再加 10 分。制裁主體直接判定 100 分，交易所與服務商地址的行為類規則則 ×0.3 減權，降低誤報。</p>
+          </div>
+          <pre class="formula" tabindex="0" aria-label="評分公式"><code>S_rules = 100 × [1 − Π(1 − wᵢ × cᵢ / 100)]
+S       = 100 × [1 − (1 − S_rules/100) × (1 − 0.1 × A)]</code></pre>
+          <div class="levels" role="list" aria-label="風險等級">
+            <div class="lv lv-low" role="listitem"><span>低</span><small>0–24</small></div>
+            <div class="lv lv-medium" role="listitem"><span>中</span><small>25–49</small></div>
+            <div class="lv lv-high" role="listitem"><span>高</span><small>50–74</small></div>
+            <div class="lv lv-critical" role="listitem"><span>極高</span><small>75–100</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="arch" class="section section-alt">
+      <div class="container arch-grid">
+        <div class="arch-copy" data-reveal>
+          <p class="eyebrow">技術架構</p>
+          <h2>為邊緣運算而生的輕量架構</h2>
+          <p>Cloudflare Workers 每次請求只有 10 ms CPU 與 50 個子請求。我們把機器學習與圖表等重運算移到瀏覽器，Worker 只負責資料抓取、規則計算與 Agent 協調；所有外部請求都經過子請求預算控管，分析結果快取 10 分鐘。</p>
+          <p>前端與後端共用同一份 TypeScript 規則引擎，10 個合成洗錢情境的預期結果同時就是單元測試，確保每次更新都不會改變判斷邏輯。</p>
+          <ul class="stack" aria-label="使用技術">
+            <li>TypeScript</li><li>Next.js 16</li><li>Cloudflare Workers</li><li>Hono</li>
+            <li>D1 (SQLite)</li><li>ECharts</li><li>Vitest</li><li>Z.ai GLM</li>
+          </ul>
+        </div>
+
+        <div class="arch-diagram" data-reveal aria-label="系統架構圖">
+          <div class="node node-client">
+            <span class="node-label">使用者瀏覽器</span>
+            <strong>Next.js 靜態網站</strong>
+            <small>Isolation Forest · 圖表在瀏覽器執行</small>
+          </div>
+          <div class="link"><span>fetch / SSE</span></div>
+          <div class="node node-edge">
+            <span class="node-label">Cloudflare Worker · Hono API</span>
+            <div class="sub-grid">
+              <span>規則引擎 @aml/engine</span>
+              <span>GLM Agent 迴圈</span>
+              <span>Cron 監控排程</span>
+              <span>D1 資料庫</span>
+            </div>
+          </div>
+          <div class="link"><span>子請求預算 ≤ 45</span></div>
+          <div class="node node-data">
+            <span class="node-label">外部資料來源</span>
+            <div class="sub-grid sub-grid-3">
+              <span>Zerion</span><span>Blockscout</span><span>TronGrid</span>
+              <span>mempool.space</span><span>OFAC SDN</span><span>Z.ai GLM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">關於我們</p>
+          <h2>關於鏈衛科技</h2>
+          <p class="section-lead">
+            「鏈衛」取「守衛區塊鏈」之意。我們相信反洗錢不該是只有大型機構負擔得起的黑盒子：
+            把公開的鏈上資料、國際制裁名單與可解釋的偵測規則結合，讓每個風險分數都能回溯到具體交易，再由 AI 整理成調查人員看得懂的報告。
+          </p>
+        </header>
+        <div class="values">
+          <article class="card value" data-reveal>
+            <span class="value-key">可解釋</span>
+            <h3>每一分都有出處</h3>
+            <p>分數由程式確定性計算，每條規則附交易雜湊證據，規則表與門檻全部公開。</p>
+          </article>
+          <article class="card value" data-reveal>
+            <span class="value-key">可驗證</span>
+            <h3>AI 不碰分數</h3>
+            <p>語言模型只負責調查與撰寫，事實僅能來自工具結果，錯誤分數自動更正。</p>
+          </article>
+          <article class="card value" data-reveal>
+            <span class="value-key">可負擔</span>
+            <h3>免費額度也能運作</h3>
+            <p>架構專為 Cloudflare 免費方案設計，讓中小型業者與學術單位也能導入鏈上風控。</p>
+          </article>
+        </div>
+        <div class="audience" data-reveal>
+          <p class="audience-title">服務對象</p>
+          <ul>
+            <li>虛擬資產交易所與錢包業者</li>
+            <li>金融機構法遵與風控團隊</li>
+            <li>調查與研究單位</li>
+            <li>金融科技教學</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta-inner" data-reveal>
+        <div>
+          <h2>現在就查一個地址看看</h2>
+          <p>內建 10 個合成洗錢情境，不需要任何真實地址，也能體驗完整的調查流程。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://crypto-aml-agent.vercel.app" target="_blank" rel="noopener">開啟系統</a>
+          <a class="btn btn-ghost" href="https://crypto-aml-agent.vercel.app/scenarios" target="_blank" rel="noopener">瀏覽洗錢情境</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-zh">鏈衛科技</span> <span class="brand-en">ChainWarden</span>
+        <p>AI 鏈上風險監控與異常交易偵測</p>
+      </div>
+      <nav class="footer-links" aria-label="相關連結">
+        <a href="https://crypto-aml-agent.vercel.app" target="_blank" rel="noopener">Crypto AML Agent</a>
+        <a href="https://crypto-aml-agent.vercel.app/methodology" target="_blank" rel="noopener">方法說明</a>
+        <a href="https://github.com/yihow1337/crypto-aml-agent" target="_blank" rel="noopener">GitHub 原始碼</a>
+      </nav>
+      <p class="disclaimer">
+        本網站為課程專題展示，「鏈衛科技」為虛構品牌。系統僅供風險評估與學術展示，不構成法律意見或對任何人之犯罪認定；
+        地址標籤與制裁名單不可能完整，「未標記」不代表無風險。
+      </p>
+      <p class="copyright">© <span id="year">2026</span> 鏈衛科技 ChainWarden</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars
+
+# env / secrets
+.env
+.env.*
+*.env
+.dev.vars*
+
+# logs
+*.log
+logs/
+npm-debug.log*

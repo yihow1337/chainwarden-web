@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chainwarden-web",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  // The Worker runs first on every request (https/www redirects + security headers),
+  // then serves ./public through the ASSETS binding.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  // Custom domains: wrangler attaches them to this Worker and creates the DNS records.
+  // The 476124.xyz zone must be in the same Cloudflare account, with no existing A/AAAA/CNAME record for these hostnames.
+  "routes": [
+    { "pattern": "476124.xyz", "custom_domain": true },
+    { "pattern": "www.476124.xyz", "custom_domain": true }
+  ],
+  // `wrangler dev` would otherwise present local requests as http://476124.xyz and trip the redirect.
+  "dev": { "host": "localhost" }
+}
